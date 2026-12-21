@@ -1,0 +1,71 @@
+@import url('https://fonts.googleapis.com/css2?family=Quicksand:wght@500;700&display=swap');
+
+/* keyframes */
+@keyframes btm-topbounceIn{
+    0%{
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    50%{
+        opacity: 1;
+        transform: translateY(-2px);
+    }
+    75%{
+        transform: translateY(2px);
+    }
+    100%{
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+body{
+    background-color: #1E3A5F;
+}
+
+h1{
+    font-family: 'Quicksand', sans-serif;
+    font-weight: bolder;
+    color: #FFFFFF;
+    display: flex;
+    justify-content: center;
+}
+
+h2{
+    font-family: 'Quicksand', sans-serif;
+    font-weight: bold;
+    color: #FFFFFF;
+    display: flex;
+    justify-content: center;
+}
+
+#sendgift{
+    margin-left: 607px;
+    background-color: #5187c9;
+    width: 115px;
+    height: 60px;
+    border: solid;
+    border-color: #1673e4;
+    border-top: none;
+    border-left: none;
+    border-right: none;
+    border-bottom: solid;
+    border-radius: 16px;
+    color: #dedcdc;
+    font-family: 'Quicksand', sans-serif;
+    font-weight: bolder;
+}
+#sendgift:active{
+    transform: translateY(4px);
+}
+
+#christmas-tree{
+    margin-left: 400px;
+    margin-top: 50px;
+}
+
+
+#gift1{
+    margin-left: 400px;
+    margin-top: 0px;
+}
