@@ -40,7 +40,7 @@ h2{
 }
 
 #sendgift{
-    margin-left: 607px;
+    margin-left: 62px;
     background-color: #5187c9;
     width: 115px;
     height: 60px;
@@ -59,11 +59,32 @@ h2{
     transform: translateY(4px);
 }
 
+#tree-activebox{
+    position: relative;
+    width: fit-content;
+    margin: 0 auto;
+}
 #christmas-tree{
-    margin-left: 400px;
-    margin-top: 50px;
+    display: block;
+}
+#activebox{
+    display: none;
+    position: absolute;
+    top: 0;
+    left: 0;
+    border: solid;
+    border-color: gold;
+    width: 325px;
+    height: 490px;
+    margin-left: 500px;
+    box-sizing: border-box;
+    cursor: crosshair;
+    z-index: 2;
 }
 
+#placegift{
+    display: none;
+}
 
 #gift1{
     margin-left: 400px;

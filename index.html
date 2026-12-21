@@ -10,15 +10,25 @@
 <body>
     <h1 id="heading">Leaves me gifts for Christmas!</h1>
     <div id="tree-gifts">
+
+    <div id="tree-activebox">
+    <div id="activebox"></div>
     <img id="christmas-tree" src="Christmas tree(1).png">
-    <!-- <img id="gift1" src="gift1.png">
-    <img id="gift2" src="gift2.png">
-    <img id="gift3" src="gift3.png"> -->
+    </div>
+
+    
+    
+    
     <button id="sendgift">Click here to send a wish!</button>
-    <h2 id="taptree">Tap anywhere on the tree!</h2>
+    <button id="placegift"></button>
     <dialog id="giftpopup">
-        <button id="closegift">X</button>
-        <h2>Leave a gift!</h2>
+        <h3>Choose a gift!</h2>
+        <div class="texture-options">
+            <img class="gift-option" src="gift1.png">
+            <img class="gift-option" src="gift2.png">
+            <img class="gift-option" src="gift3.png">
+        </div>
+        <button id="close-dialog">X</button>
         <input placeholder="Write a message!"></input>
     </dialog>
     </div>
