@@ -1,58 +1,127 @@
-// importing firebase
 import { initializeApp } from "https://www.gstatic.com/firebasejs/11.0.0/firebase-app.js";
 import { getFirestore, collection, addDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/11.0.0/firebase-firestore.js";
-import { act } from "react";
-// variables
+
+const firebaseConfig = {
+    apiKey: "AIzaSyDqGfSWl0vAyppQDt1Q2Cx0i1qDZgbFN8U",
+    authDomain: "decorate-my-tree-83b56.firebaseapp.com",
+    projectId: "decorate-my-tree-83b56",
+    storageBucket: "decorate-my-tree-83b56.firebasestorage.app",
+    messagingSenderId: "430496085392",
+    appId: "1:430496085392:web:9d27410ee037431b5e2f15",
+    measurementId: "G-NW64JZRZXG"
+};
+
+const app = initializeApp(firebaseConfig);
+const db = getFirestore(app);
+const giftsCol = collection(db, "gifts");
+
 const openBtn = document.getElementById("sendgift");
 const popup = document.getElementById("giftpopup");
 const wrapper = document.getElementById("tree-activebox");
 const boxElement = document.getElementById("activebox");
-const placeGiftBtn = document.getElementById("placegift");
-
-const giftdialog = document.getElementById("gift-dialog");
+const hintElement = document.getElementById("place-hint");
 const closeDialogBtn = document.getElementById("close-dialog");
+const messageInput = document.getElementById("gift-message");
+const saveGiftBtn = document.getElementById("save-gift");
+const textureOptions = [...document.querySelectorAll(".gift-option")];
+
+const viewPopup = document.getElementById("view-gift-popup");
+const viewMessage = document.getElementById("view-gift-message");
+const closeViewBtn = document.getElementById("close-view-gift");
 
 let choosingSpot = false;
 let chosenX = 0;
 let chosenY = 0;
+let selectedTexture = textureOptions[0]?.getAttribute("src") || "gift1.png";
 
-let activebox = false;
-
-// functions
-function updateBoxVisibility(isVisible){ 
-    activebox = isVisible;
-    boxElement.style.display = activebox ? "flex": "none"; // "?" is a shortcut for if else
+function updateBoxVisibility(isVisible) {
+    boxElement.style.display = isVisible ? "block" : "none";
+    if (hintElement) hintElement.hidden = !isVisible;
 }
 
-function openPopup(){
-    popup.showModal();
+function selectTexture(img) {
+    textureOptions.forEach((el) => el.classList.remove("selected"));
+    img.classList.add("selected");
+    selectedTexture = img.getAttribute("src");
 }
 
-function closePopup(){
-    popup.close();
+function renderGift({ texture, x, y, message }) {
+    const gift = document.createElement("img");
+    gift.src = texture;
+    gift.className = "placed-gift";
+    gift.style.left = `${x}px`;
+    gift.style.top = `${y}px`;
+    gift.dataset.message = message || "Christmas Wish";
+
+    gift.addEventListener("click", () => {
+        viewMessage.textContent = gift.dataset.message;
+        viewPopup.showModal();
+    });
+
+    wrapper.appendChild(gift);
 }
 
+if (textureOptions[0]) selectTexture(textureOptions[0]);
+textureOptions.forEach((img) => img.addEventListener("click", () => selectTexture(img)));
 
-
-placeGiftBtn.addEventListener("click", () => {
-    chooingspot = true;
-    boxElement.style.display = "block";
+openBtn.addEventListener("click", () => {
+    choosingSpot = true;
+    updateBoxVisibility(true);
 });
 
 boxElement.addEventListener("click", (event) => {
     if (!choosingSpot) return;
-
     chosenX = event.offsetX;
     chosenY = event.offsetY;
-
-    console.log("Chosen Spot:", chosenX, ChosenY);
-
     choosingSpot = false;
-    boxElement.style.display = "none";
+    updateBoxVisibility(false);
+    messageInput.value = "";
+    popup.showModal();
 });
 
-openBtn.addEventListener("click", ()=> {
-    activebox = !activebox
-    isChoosingSpot = !isChoosingSpot;
+saveGiftBtn.addEventListener("click", async () => {
+    const message = messageInput.value.trim() || "Christmas Wish";
+    const payload = {
+        texture: selectedTexture,
+        x: chosenX,
+        y: chosenY,
+        message
+    };
+
+    saveGiftBtn.disabled = true;
+    saveGiftBtn.textContent = "Saving...";
+
+    try {
+        await addDoc(giftsCol, payload);
+        popup.close();
+    } catch (err) {
+        console.error("Failed to save gift:", err);
+        alert(`Could not save gift to Firestore: ${err.message}`);
+        renderGift(payload);
+        popup.close();
+    } finally {
+        saveGiftBtn.disabled = false;
+        saveGiftBtn.textContent = "Place gift";
+    }
 });
-closeBtn.addEventListener("click", closePopup);
+
+onSnapshot(
+    giftsCol,
+    (snapshot) => {
+        wrapper.querySelectorAll(".placed-gift").forEach((el) => el.remove());
+        snapshot.forEach((doc) => renderGift(doc.data()));
+    },
+    (err) => {
+        console.error("Firestore listener error:", err);
+    }
+);
+
+closeDialogBtn.addEventListener("click", () => popup.close());
+closeViewBtn.addEventListener("click", () => viewPopup.close());
+
+document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape" && choosingSpot) {
+        choosingSpot = false;
+        updateBoxVisibility(false);
+    }
+});

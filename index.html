@@ -3,34 +3,38 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+    <title>Leaves me gifts for Christmas!</title>
+    <link rel="icon" href="data:,">
     <link rel="stylesheet" href="style.css">
     <script type="module" src="./script.js"></script>
 </head>
 <body>
     <h1 id="heading">Leaves me gifts for Christmas!</h1>
     <div id="tree-gifts">
-
-    <div id="tree-activebox">
-    <div id="activebox"></div>
-    <img id="christmas-tree" src="Christmas tree(1).png">
-    </div>
-
-    
-    
-    
-    <button id="sendgift">Click here to send a wish!</button>
-    <button id="placegift"></button>
-    <dialog id="giftpopup">
-        <h3>Choose a gift!</h2>
-        <div class="texture-options">
-            <img class="gift-option" src="gift1.png">
-            <img class="gift-option" src="gift2.png">
-            <img class="gift-option" src="gift3.png">
+        <p id="place-hint" hidden>Click anywhere on the tree to hang your gift!</p>
+        <div id="tree-activebox">
+            <div id="activebox"></div>
+            <img id="christmas-tree" src="Christmas tree(1).png" alt="Christmas tree">
         </div>
-        <button id="close-dialog">X</button>
-        <input placeholder="Write a message!"></input>
-    </dialog>
+
+        <button type="button" id="sendgift">Click here to send a wish!</button>
+
+        <dialog id="giftpopup">
+            <h3>Choose a gift!</h3>
+            <div class="texture-options">
+                <img class="gift-option" src="gift1.png" alt="Gift 1">
+                <img class="gift-option" src="gift2.png" alt="Gift 2">
+                <img class="gift-option" src="gift3.png" alt="Gift 3">
+            </div>
+            <input id="gift-message" type="text" placeholder="Write a message!">
+            <button type="button" id="save-gift">Place gift</button>
+            <button type="button" id="close-dialog">X</button>
+        </dialog>
+
+        <dialog id="view-gift-popup">
+            <p id="view-gift-message"></p>
+            <button type="button" id="close-view-gift">Close</button>
+        </dialog>
     </div>
 </body>
 </html>

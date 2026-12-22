@@ -1,92 +1,156 @@
 @import url('https://fonts.googleapis.com/css2?family=Quicksand:wght@500;700&display=swap');
 
-/* keyframes */
-@keyframes btm-topbounceIn{
-    0%{
+@keyframes btm-topbounceIn {
+    0% {
         opacity: 0;
         transform: translateY(20px);
     }
-    50%{
+    50% {
         opacity: 1;
         transform: translateY(-2px);
     }
-    75%{
+    75% {
         transform: translateY(2px);
     }
-    100%{
+    100% {
         opacity: 1;
         transform: translateY(0);
     }
 }
 
-body{
+body {
     background-color: #1E3A5F;
+    font-family: 'Quicksand', sans-serif;
 }
 
-h1{
-    font-family: 'Quicksand', sans-serif;
-    font-weight: bolder;
+h1, h2 {
+    font-weight: 700;
     color: #FFFFFF;
     display: flex;
     justify-content: center;
 }
 
-h2{
-    font-family: 'Quicksand', sans-serif;
-    font-weight: bold;
-    color: #FFFFFF;
-    display: flex;
-    justify-content: center;
+#place-hint {
+    text-align: center;
+    color: #ffd700;
+    font-weight: 700;
+    margin: 8px 0 12px;
+    animation: btm-topbounceIn 0.35s ease;
 }
 
-#sendgift{
-    margin-left: 62px;
+#sendgift {
+    display: block;
+    margin: 16px auto 0;
     background-color: #5187c9;
-    width: 115px;
+    width: 150px;
     height: 60px;
-    border: solid;
-    border-color: #1673e4;
-    border-top: none;
-    border-left: none;
-    border-right: none;
-    border-bottom: solid;
+    border: none;
+    border-bottom: 4px solid #1673e4;
     border-radius: 16px;
     color: #dedcdc;
     font-family: 'Quicksand', sans-serif;
-    font-weight: bolder;
+    font-weight: 700;
+    cursor: pointer;
 }
-#sendgift:active{
+
+#sendgift:active {
     transform: translateY(4px);
 }
 
-#tree-activebox{
+#tree-activebox {
     position: relative;
     width: fit-content;
     margin: 0 auto;
 }
-#christmas-tree{
+
+#christmas-tree {
     display: block;
+    image-rendering: pixelated;
 }
-#activebox{
+
+#activebox {
     display: none;
     position: absolute;
-    top: 0;
-    left: 0;
-    border: solid;
-    border-color: gold;
-    width: 325px;
-    height: 490px;
-    margin-left: 500px;
+    inset: 0;
+    border: 2px solid gold;
     box-sizing: border-box;
     cursor: crosshair;
     z-index: 2;
 }
 
-#placegift{
-    display: none;
+.texture-options {
+    display: flex;
+    gap: 12px;
+    justify-content: center;
+    align-items: center;
+    margin: 14px 0;
 }
 
-#gift1{
-    margin-left: 400px;
-    margin-top: 0px;
+.gift-option {
+    width: 64px;
+    height: 64px;
+    padding: 8px;
+    box-sizing: border-box;
+    object-fit: contain;
+    image-rendering: pixelated;
+    border: 2px solid transparent;
+    border-radius: 10px;
+    cursor: pointer;
+}
+
+.gift-option.selected {
+    outline: 3px solid gold;
+    border-radius: 6px;
+}
+
+.placed-gift {
+    position: absolute;
+    transform: translate(-50%, -50%);
+    width: 96px;
+    height: auto;
+    z-index: 3;
+    cursor: pointer;
+    image-rendering: pixelated;
+}
+
+#giftpopup,
+#view-gift-popup {
+    background-color: #1E3A5F;
+    color: #FFFFFF;
+    border: 2px solid #5187c9;
+    border-radius: 18px;
+    padding: 20px 24px;
+    font-family: 'Quicksand', sans-serif;
+    text-align: center;
+    max-width: 320px;
+}
+
+#giftpopup::backdrop,
+#view-gift-popup::backdrop {
+    background: rgba(0, 0, 0, 0.55);
+}
+
+#gift-message {
+    border-radius: 10px;
+    border: none;
+    padding: 8px 12px;
+    font-family: inherit;
+    margin-bottom: 10px;
+}
+
+#save-gift,
+#close-dialog,
+#close-view-gift {
+    border-radius: 10px;
+    border: none;
+    padding: 8px 14px;
+    font-family: inherit;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+#save-gift,
+#close-view-gift {
+    background-color: #5187c9;
+    color: #FFFFFF;
 }
