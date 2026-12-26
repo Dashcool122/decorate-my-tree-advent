@@ -2,7 +2,7 @@
 
 A little pixel-art web app where anyone can hang a gift on a shared Christmas tree and leave a wish behind. Built for Hack Club's Advent event.
 
-**Live site:** https://dashcool122.github.io/decorate-my-tree-advent/
+**Live site:** https://dashcool122.github.io/dash-decorate-my-tree/
 
 ---
 
