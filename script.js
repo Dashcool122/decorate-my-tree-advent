@@ -64,10 +64,11 @@ function renderGift({ texture, x, y, message, name }) {
     gift.style.top = `${y}px`;
     gift.dataset.message = message || "Christmas Wish";
     gift.dataset.name = name || "Anonymous";
+    gift.title = `From ${gift.dataset.name}`;
 
     gift.addEventListener("click", () => {
         viewMessage.textContent = gift.dataset.message;
-        viewMessage.textContent = `- ${gift.dataset.name}`;
+        viewName.textContent = `- ${gift.dataset.name}`;
         viewPopup.showModal();
     });
 
