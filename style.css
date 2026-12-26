@@ -130,12 +130,24 @@ h1, h2 {
     background: rgba(0, 0, 0, 0.55);
 }
 
+#gift-name,
 #gift-message {
     border-radius: 10px;
     border: none;
     padding: 8px 12px;
     font-family: inherit;
     margin-bottom: 10px;
+}
+#gift-name:focus,
+#gift-message:focus {
+    border-color: gold;
+}
+
+#view-gift-name {
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: #ffd700;
+    margin-bottom: 16px;
 }
 
 #save-gift,

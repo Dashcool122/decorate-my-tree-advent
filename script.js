@@ -27,6 +27,8 @@ const textureOptions = [...document.querySelectorAll(".gift-option")];
 
 const viewPopup = document.getElementById("view-gift-popup");
 const viewMessage = document.getElementById("view-gift-message");
+const viewName = document.getElementById("view-gift-name");
+const nameInput = document.getElementById("gift-name");
 const closeViewBtn = document.getElementById("close-view-gift");
 
 let choosingSpot = false;
@@ -52,6 +54,7 @@ function renderGift({ texture, x, y, message }) {
     gift.style.left = `${x}px`;
     gift.style.top = `${y}px`;
     gift.dataset.message = message || "Christmas Wish";
+    gift.dataset.name = name || "Anonymous";
 
     gift.addEventListener("click", () => {
         viewMessage.textContent = gift.dataset.message;
@@ -75,11 +78,13 @@ boxElement.addEventListener("click", (event) => {
     chosenY = event.offsetY;
     choosingSpot = false;
     updateBoxVisibility(false);
+    nameInput.value = "";
     messageInput.value = "";
     popup.showModal();
 });
 
 saveGiftBtn.addEventListener("click", async () => {
+    const name = nameInput.value.trim() || "Anonymous";
     const message = messageInput.value.trim() || "Christmas Wish";
     const payload = {
         texture: selectedTexture,
