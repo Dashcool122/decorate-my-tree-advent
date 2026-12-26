@@ -1,5 +1,5 @@
 import { initializeApp } from "https://www.gstatic.com/firebasejs/11.0.0/firebase-app.js";
-import { getFirestore, collection, addDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/11.0.0/firebase-firestore.js";
+import { getFirestore, collection, addDoc, onSnapshot, deleteDoc, doc } from "https://www.gstatic.com/firebasejs/11.0.0/firebase-firestore.js";
 
 const firebaseConfig = {
     apiKey: "AIzaSyDqGfSWl0vAyppQDt1Q2Cx0i1qDZgbFN8U",
@@ -23,7 +23,10 @@ const hintElement = document.getElementById("place-hint");
 const closeDialogBtn = document.getElementById("close-dialog");
 const messageInput = document.getElementById("gift-message");
 const saveGiftBtn = document.getElementById("save-gift");
+const undoBtn = document.getElementById("undo-gift");
+const LAST_GIFT_KEY = "decorate_tree_last_gift_id";
 const textureOptions = [...document.querySelectorAll(".gift-option")];
+const giftCountEl = document.getElementById("gift-count");
 
 const viewPopup = document.getElementById("view-gift-popup");
 const viewMessage = document.getElementById("view-gift-message");
@@ -36,6 +39,12 @@ let chosenX = 0;
 let chosenY = 0;
 let selectedTexture = textureOptions[0]?.getAttribute("src") || "gift1.png";
 
+function syncUndoButton(){
+    if (!undoBtn) return;
+    undoBtn.hidden = !localStorage.getItem(LAST_GIFT_KEY);
+}
+syncUndoButton();
+
 function updateBoxVisibility(isVisible) {
     boxElement.style.display = isVisible ? "block" : "none";
     if (hintElement) hintElement.hidden = !isVisible;
@@ -47,7 +56,7 @@ function selectTexture(img) {
     selectedTexture = img.getAttribute("src");
 }
 
-function renderGift({ texture, x, y, message }) {
+function renderGift({ texture, x, y, message, name }) {
     const gift = document.createElement("img");
     gift.src = texture;
     gift.className = "placed-gift";
@@ -58,6 +67,7 @@ function renderGift({ texture, x, y, message }) {
 
     gift.addEventListener("click", () => {
         viewMessage.textContent = gift.dataset.message;
+        viewMessage.textContent = `- ${gift.dataset.name}`;
         viewPopup.showModal();
     });
 
@@ -90,6 +100,7 @@ saveGiftBtn.addEventListener("click", async () => {
         texture: selectedTexture,
         x: chosenX,
         y: chosenY,
+        name,
         message
     };
 
@@ -98,7 +109,6 @@ saveGiftBtn.addEventListener("click", async () => {
 
     try {
         await addDoc(giftsCol, payload);
-        popup.close();
     } catch (err) {
         console.error("Failed to save gift:", err);
         alert(`Could not save gift to Firestore: ${err.message}`);
@@ -114,7 +124,14 @@ onSnapshot(
     giftsCol,
     (snapshot) => {
         wrapper.querySelectorAll(".placed-gift").forEach((el) => el.remove());
-        snapshot.forEach((doc) => renderGift(doc.data()));
+        snapshot.forEach((docSnap) => renderGift(docSnap.data()));
+
+        if (giftCountEl) {
+            const count = snapshot.size;
+            giftCountEl.textContent = count === 1
+                ? "1 wish on the tree"
+                : `${count} wishes on the tree`;
+        }
     },
     (err) => {
         console.error("Firestore listener error:", err);
